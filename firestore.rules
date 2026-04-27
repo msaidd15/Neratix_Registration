@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.isActive == true;
+    }
+
+    match /packages/{id} {
+      allow read: if resource.data.isActive == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /vouchers/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /registrations/{id} {
+      allow create: if request.resource.data.paymentStatus == "PENDING_PAYMENT";
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        || (
+          resource.data.paymentStatus == "PENDING_PAYMENT"
+          && request.resource.data.paymentStatus == "WAITING_CONFIRMATION"
+          && request.resource.data.paymentProofUrl is string
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /admins/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+.env
+.firebase
+dist
+dev.log
+firebase-debug.log
+tmp_test
+_repo_push
+repo2
+.gitdata

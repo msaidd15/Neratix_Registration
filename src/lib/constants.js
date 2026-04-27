@@ -1,0 +1,20 @@
+export const PAYMENT_METHODS = {
+  QRIS: "QRIS",
+  BANK_TRANSFER: "BANK_TRANSFER",
+};
+
+export const PAYMENT_STATUSES = {
+  PENDING_PAYMENT: "PENDING_PAYMENT",
+  WAITING_CONFIRMATION: "WAITING_CONFIRMATION",
+  PAID: "PAID",
+  FAILED: "FAILED",
+  EXPIRED: "EXPIRED",
+};
+
+export const VOUCHER_TYPES = {
+  FIXED: "FIXED",
+  PERCENT: "PERCENT",
+};
+
+export const MAX_PAYMENT_PROOF_SIZE = 2 * 1024 * 1024;
+export const ACCEPTED_PAYMENT_PROOF_TYPES = ["image/jpeg", "image/png", "image/webp"];

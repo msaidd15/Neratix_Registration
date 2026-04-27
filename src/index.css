@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f3f4f6;
+  color: #0f172a;
+  -webkit-overflow-scrolling: touch;
+}
+
+a {
+  @apply text-brand-700 hover:text-brand-800;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Sora", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
